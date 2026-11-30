@@ -2158,6 +2158,14 @@ a:focus-visible {
   fill: #c1dcff;
 }
 
+.pipeline-step__peak-markers text {
+  fill: #c1dcff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
 .pipeline-step__visual .pipeline-step__divider {
   stroke: #8db4e8;
   stroke-dasharray: 3 3;
