@@ -22,10 +22,13 @@ function updateCurrentSection() {
   }
 
   sideLinks.forEach((link) => {
-    link.classList.toggle(
-      "current",
-      link.getAttribute("href") === `#${current.id}`
-    );
+    const isCurrent = link.getAttribute("href") === `#${current.id}`;
+    link.classList.toggle("current", isCurrent);
+    if (isCurrent) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
 }
 

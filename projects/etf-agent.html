@@ -12,10 +12,9 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body class="detail-page">
+<body class="detail-page project-record etf-project-page">
 
   <header class="topbar">
     <div class="topbar__brand">
@@ -23,349 +22,404 @@
     </div>
   </header>
 
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Project navigation">
     <div class="sidebar-scroll">
-
       <section class="sidebar-group">
         <h1>PROJECT</h1>
         <a href="#overview">Overview</a>
-        <a href="#demo">Demo</a>
-        <a href="#problem">Problem &amp; Goal</a>
+        <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
-        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#implementation">Implementation</a>
         <a href="#evaluation">Evaluation</a>
-        <a href="#retrospective">Retrospective</a>
+        <a href="#discussion">Discussion</a>
       </section>
 
       <div class="sidebar-divider"></div>
 
       <section class="sidebar-group">
-        <h2>Navigate</h2>
-        <a href="../index.html#projects and research" class="back-link">← Back to Projects</a>
+        <h2>LINKS</h2>
+        <a href="https://github.com/Woongs-Kor/etf-advisor-agent" target="_blank" rel="noreferrer">GitHub</a>
       </section>
 
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-group">
+        <h2>NAVIGATE</h2>
+        <a href="../index.html#projects and research" class="back-link">Back to Projects</a>
+      </section>
     </div>
   </aside>
 
   <main class="main-content">
-
     <header class="detail-head">
       <div class="content-wrap">
         <p class="eyebrow">AIA-001</p>
-        <div class="detail-title-row">
-          <h1 class="detail-title">ETF Advisor Agent</h1>
-          <div class="project-links">
-            <a href="https://github.com/Woongs-Kor/etf-advisor-agent" target="_blank" rel="noreferrer">Github</a>
-          </div>
-        </div>
-        <p class="detail-sub">퇴직연금 ETF·펀드 추천 AI Agent</p>
+        <h1 class="detail-title">ETF Advisor Agent</h1>
+        <p class="detail-sub">광주은행 DC형 퇴직연금 편입 가능 ETF·펀드의 검색과 비교를 돕는 개인 프로젝트</p>
       </div>
     </header>
 
-    <section id="overview" class="section">
+    <section id="overview" class="section etf-overview">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">OVERVIEW</p>
-          <p>
-            자연어 질의를 기반으로 금융상품을 검색하고, 정형·비정형 정보를 결합해 상품 비교와 설명을 지원하는 RAG 시스템입니다. 광주은행 DC형 퇴직연금에서 편입 가능한 ETF·펀드를 대상으로 기획부터 데이터 수집, 백엔드/프론트엔드 구현, 검색 품질 평가까지 전 과정을 1인으로 진행했습니다.
-          </p>
+          <p class="eyebrow">PROJECT / OVERVIEW</p>
+          <h2>프로젝트 개요</h2>
+          <p class="section-sub">수백 개의 퇴직연금 상품을 탐색하고 비교할 수 있도록 자연어 검색과 정형 상품 카탈로그를 결합했습니다.</p>
         </div>
 
-        <div class="info-grid">
-          <div class="info-card">
-            <span class="info-card__label">Data</span>
-            <span class="info-card__value">435개 금융상품</span>
+        <div class="etf-overview-register" aria-label="핵심 프로젝트 정보">
+          <div>
+            <span>PRODUCT CATALOG</span>
+            <strong>435개 ETF · 펀드</strong>
           </div>
-          <div class="info-card">
-            <span class="info-card__label">Result</span>
-            <span class="info-card__value">Precision@10 63.9% → 87.2%</span>
+          <div>
+            <span>THEME SCOPE</span>
+            <strong>17개 테마</strong>
           </div>
-          <div class="info-card">
-            <span class="info-card__label">Tech</span>
-            <span class="info-card__value">LangGraph · pgvector</span>
+          <div>
+            <span>PRECISION@10</span>
+            <strong>63.9% → 87.2%</strong>
           </div>
-          <div class="info-card">
-            <span class="info-card__label">Role</span>
-            <span class="info-card__value">AI · Backend · Frontend</span>
+          <div>
+            <span>ROLE</span>
+            <strong>기획부터 평가까지 1인 개발</strong>
           </div>
+        </div>
+
+        <div class="record-overview-grid">
+          <div class="record-overview-copy">
+            <div class="record-copy-block">
+              <h3>개발 배경과 목적</h3>
+              <p>DC형 퇴직연금 가입자는 위험등급, 보수, 수익률, 투자 테마가 서로 다른 수백 개 상품 중에서 직접 선택해야 합니다. 이 프로젝트는 상품을 찾고 비교하는 과정을 돕는 정보 제공 도구로, 투자자문이나 매수·매도 판단을 목적으로 하지 않습니다.</p>
+            </div>
+            <dl class="record-facts">
+              <div><dt>개발 기간</dt><dd>저장소에 기재되지 않음</dd></div>
+              <div><dt>기여 범위</dt><dd>기획 · 데이터 변환 · API · Agent · 프론트엔드 · 평가</dd></div>
+              <div><dt>기술 구성</dt><dd>React · TypeScript · FastAPI · PostgreSQL/pgvector · Ollama</dd></div>
+            </dl>
+            <p class="record-disclaimer">광주은행·JB금융지주와 무관한 개인 프로젝트입니다. 상품 정보는 참고용이며 투자 판단을 대신하지 않습니다.</p>
+          </div>
+
+          <figure class="media-box media-box--wide record-overview-figure">
+            <div class="file-meta">
+              <span>eft_agent.png</span>
+              <span>PROJECT OVERVIEW</span>
+            </div>
+            <img class="media-photo media-photo--contain" src="../assets/eft_agent.png" alt="ETF Advisor Agent의 데이터 적재, 사용자 화면, API, AI 검색 및 부가 정보 조회 구성도" />
+            <figcaption class="media-caption">프로젝트 구성 개요. 실제 서비스 화면 캡처는 아니며, 상세한 데이터 흐름은 Architecture에서 설명합니다.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="demo" class="section section-alt">
+    <section id="features" class="section section-alt">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">DEMO</p>
-          <h2>What?</h2>
-          <p class="section-sub">서비스 화면</p>
-          <p>
-            "퇴직연금에 투자할 만한 ETF를 추천해줘" 같은 자연어 질의로 바로 추천을 받을 수 있습니다.
-          </p>
+          <p class="eyebrow">PROJECT / FEATURES</p>
+          <h2>주요 기능</h2>
+          <p class="section-sub">투자성향과 관심 테마를 바탕으로 상품을 추천하고, 테마 탐색과 상품별 정보 확인을 제공합니다.</p>
         </div>
 
-        <div class="media-box">
-          <div class="file-meta">
-            <span>DEMO.GIF</span>
-            <span>PREVIEW</span>
+        <div class="features-primary">
+          <div class="features-primary__copy">
+            <p class="record-label">CORE FEATURE</p>
+            <h3>AI 맞춤형 상품 추천</h3>
+            <p class="features-primary__intro">투자성향과 관심 테마를 입력하면 조건에 맞는 상품을 찾고, 추천 이유와 주요 정보를 함께 보여줍니다.</p>
+            <ul class="features-primary__points">
+              <li>
+                <strong>성향과 관심사 반영</strong>
+                <span>투자성향, 테마, 투자 목적을 입력하고 투자 기간은 선택할 수 있습니다.</span>
+              </li>
+              <li>
+                <strong>상품별 근거와 정보 제공</strong>
+                <span>추천 이유와 위험등급, 총보수, 기간별 수익률을 확인할 수 있습니다.</span>
+              </li>
+              <li>
+                <strong>모호한 요청은 추가 확인</strong>
+                <span>조건이 부족하면 바로 추천하지 않고 필요한 내용을 되묻습니다.</span>
+              </li>
+            </ul>
           </div>
-          <div class="media-placeholder">GIF / VIDEO PLACEHOLDER</div>
-        </div>
 
-        <div class="feature-list">
-          <article class="feature-item">
-            <div class="feature-item__id">FEAT_01</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">AI 맞춤 추천</h3>
-              <p class="feature-item__desc">투자성향·관심 테마·투자 목적을 자연어로 입력하면, 조건에 맞는 ETF/펀드를 추천 이유·위험등급·총보수·최근 수익률과 함께 카드 형태로 보여줍니다.</p>
+          <div class="features-primary__showcase">
+            <figure class="feature-demo">
+              <div class="file-meta">
+                <span>demo.png / demo.gif</span>
+                <span>SERVICE DEMO</span>
+              </div>
+              <div class="feature-demo__stage" aria-label="서비스 화면 이미지 또는 GIF를 표시할 영역">
+                <span class="record-label">DEMO</span>
+                <strong>서비스 화면</strong>
+                <span>demo.png · demo.gif</span>
+              </div>
+              <figcaption>ETF 추천 입력과 결과 화면</figcaption>
+            </figure>
+
+            <div class="feature-example">
+              <div class="feature-example__input">
+                <span class="record-label">입력 예시</span>
+                <p>공격투자형 · 반도체 · 노후 대비 · 5년</p>
+              </div>
+              <div class="feature-example__result">
+                <span class="record-label">추천 결과에 표시</span>
+                <p>추천 이유 · 위험등급 · 총보수 · 기간별 수익률</p>
+              </div>
             </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">FEAT_02</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">구성종목 조회</h3>
-              <p class="feature-item__desc">ETF 카드에서 클릭 한 번으로 실제 편입 종목과 비중을 펼쳐서 확인할 수 있습니다(최초 조회 후 캐시).</p>
-            </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">FEAT_03</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">테마별 탐색 &amp; 수익률 비교</h3>
-              <p class="feature-item__desc">AI 없이 17개 테마 버튼으로 즉시 상품 목록을 탐색할 수 있고, 추천된 상품들의 수익률은 막대그래프로 한눈에 비교됩니다.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="problem" class="section">
-      <div class="content-wrap">
-        <div class="section-header">
-          <p class="eyebrow">PROBLEM &amp; GOAL</p>
-          <h2>Why?</h2>
-          <p class="section-sub">왜 이 프로젝트를 만들었는가</p>
-        </div>
-
-        <div class="feature-list">
-          <article class="feature-item">
-            <div class="feature-item__id">01</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">DC형 퇴직연금은 가입자가 수백 개 상품 목록 안에서 직접 투자상품을 골라야 하는데, 상품마다 위험등급·보수·수익률·투자 테마가 제각각이라 비교가 어렵습니다.</p>
-            </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">02</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">TDF2025·TDF2040·TDF2050처럼 숫자만 다른 생애주기 상품이 많아, 검색·응답 과정에서 엉뚱한 상품을 가리킬 위험이 있습니다.</p>
-            </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">03</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">LLM이 수익률·보수 같은 금융 수치를 자연어 응답 과정에서 부정확하게 생성(hallucination)할 가능성이 있습니다.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="trouble-case">
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">목표</span>
-            <p class="trouble-case__value">금융상품을 정확하게 검색하고, 검증된 수치에 근거해 설명하는 Agent를 구현하는 것.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="architecture" class="section section-alt">
-      <div class="content-wrap">
-        <div class="section-header">
-          <p class="eyebrow">ARCHITECTURE</p>
-          <h2>How?</h2>
-          <p class="section-sub">전체 시스템 구조</p>
-        </div>
-
-        <div class="architecture">
-          <span>공시 데이터 변환</span><b>→</b>
-          <span>임베딩/벡터DB 적재</span><b>→</b>
-          <span>AI 검색·추천</span><b>→</b>
-          <span>정형 데이터로 사실 검증</span><b>→</b>
-          <span>응답 제공</span>
-        </div>
-
-        <div class="media-box">
-          <div class="file-meta">
-            <span>ARCHITECTURE.PNG</span>
-            <span>PREVIEW</span>
-          </div>
-          <img class="media-photo media-photo--contain" src="../assets/eft_agent.png" alt="ETF 추천 AI Agent 시스템 아키텍처 다이어그램" />
-        </div>
-
-        <div class="feature-list">
-          <article class="feature-item">
-            <div class="feature-item__id">API</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">FastAPI의 역할</h3>
-              <p class="feature-item__desc"><code>/recommend</code>, <code>/compare</code>, <code>/rank</code>, <code>/themes</code>, <code>/holdings</code>, <code>/news</code> 등 9개 REST 엔드포인트를 직접 설계했습니다. 벡터 검색·AI 응답이 필요한 경로와, AI 없이 즉시 응답하는 결정론적 조회 경로를 명확히 분리했습니다.</p>
+        <div class="features-secondary">
+          <article class="feature-theme">
+            <div class="feature-theme__count">
+              <strong>17</strong>
+              <span>투자 테마</span>
+            </div>
+            <div class="feature-theme__content">
+              <p class="record-label">THEME BROWSE</p>
+              <h3>테마별 상품 탐색</h3>
+              <p>관심 있는 테마를 선택해 관련 상품 목록을 살펴볼 수 있습니다.</p>
+              <ul class="feature-theme__list" aria-label="테마 예시">
+                <li>반도체</li>
+                <li>AI</li>
+                <li>배당주</li>
+              </ul>
             </div>
           </article>
 
-          <article class="feature-item">
-            <div class="feature-item__id">DB</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">DB 설계</h3>
-              <p class="feature-item__desc">검색은 벡터 데이터베이스(PostgreSQL + pgvector)를, 정확한 수치가 필요한 조회·비교는 별도의 정형 데이터(products.json)를 쓰도록 분리했습니다. AI가 숫자를 잘못 옮겨 적는 걸 막기 위한 설계입니다.</p>
-            </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">LLM</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">모델 선택 이유</h3>
-              <p class="feature-item__desc">채팅·임베딩 모델을 전부 로컬(Ollama, kanana-1.5-2.1b-instruct / bge-m3)로 구동하도록 했습니다. 같은 저자의 대출 상품 추천 프로젝트에서 고객 재무 정보를 외부로 보낼 수 없다는 제약을 다뤘던 것과 같은 맥락에서, 금융 데이터를 다루는 서비스는 처음부터 온프레미스로 설계하는 패턴을 이어갔습니다.</p>
-            </div>
-          </article>
-
-          <article class="feature-item">
-            <div class="feature-item__id">ME</div>
-            <div class="feature-item__body">
-              <h3 class="feature-item__title">직접 담당한 영역</h3>
-              <p class="feature-item__desc">기획, 데이터 수집/변환, 백엔드 API, AI Agent 설계, 프론트엔드, 검색 품질 평가까지 전 영역을 1인으로 담당했습니다.</p>
+          <article class="feature-details">
+            <p class="record-label">PRODUCT DETAILS</p>
+            <h3>상품 상세 정보</h3>
+            <p>추천 상품을 살펴보며 구성종목과 관련 뉴스를 확인할 수 있습니다.</p>
+            <div class="feature-details__items">
+              <div>
+                <strong>구성종목</strong>
+                <span>ETF 편입 종목과 비중</span>
+              </div>
+              <div>
+                <strong>관련 뉴스</strong>
+                <span>테마 관련 참고 기사</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="troubleshooting" class="section">
+    <section id="architecture" class="section architecture-section">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">TROUBLESHOOTING</p>
-          <h2>What went wrong?</h2>
-          <p class="section-sub">기술적 문제 해결 사례</p>
+          <p class="eyebrow">PROJECT / ARCHITECTURE</p>
+          <h2>시스템 구성과 데이터 흐름</h2>
+          <p class="section-sub">상품 데이터를 준비해 검색·추천에 연결하고, 결과를 사용자 화면으로 전달하는 구조입니다.</p>
         </div>
 
-        <div class="trouble-case">
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">문제</span>
-            <p class="trouble-case__value">기본 설정(청크 2,000자)에서 테마 질의 검색 품질이 기대보다 낮음 — Precision@10 63.9%</p>
+        <figure class="architecture-map" aria-labelledby="architecture-caption">
+          <div class="architecture-data-flow">
+            <div class="architecture-node architecture-node--source">
+              <span>DATA SOURCE</span>
+              <strong>상품 공시 데이터</strong>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-node architecture-node--process">
+              <span>DATA PREPARATION</span>
+              <strong>수집 · 정제 · 구조화</strong>
+              <small>Python</small>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-stores" aria-label="전처리 데이터 저장소">
+              <div class="architecture-node">
+                <span>SEMANTIC SEARCH</span>
+                <strong>상품 문서 · bge-m3</strong>
+                <small>PostgreSQL · pgvector</small>
+              </div>
+              <div class="architecture-node">
+                <span>FACT CATALOG</span>
+                <strong>정형 상품 데이터</strong>
+                <small>JSON</small>
+              </div>
+            </div>
           </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">원인</span>
-            <p class="trouble-case__value">청크가 너무 커서 관련 없는 설명까지 함께 임베딩되어, 벡터가 특정 테마를 선명하게 나타내지 못함</p>
-          </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">해결</span>
-            <p class="trouble-case__value">청크 크기(100/200/500/1,000/2,000자)와 질의 템플릿·top-k를 바꿔가며 18개 질의에 대한 검색 품질을 비교하는 실험을 진행</p>
-          </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">결과</span>
-            <p class="trouble-case__value">청크 100자가 최적 — Precision@10 87.2%, Hit Rate 100%, MRR 0.911로 개선되어 최종 설정으로 채택</p>
-          </div>
-        </div>
 
-        <div class="trouble-case">
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">문제</span>
-            <p class="trouble-case__value">운영 벡터DB 435개 상품 중 415개가 "테마" 키워드 없이 임베딩되어 테마 기반 검색 품질이 저하된 상태로 서비스되고 있었음</p>
+          <div class="architecture-data-link">
+            <span>문서 검색 · 상품 사실 정보 조회</span>
+            <span class="architecture-down-arrow" aria-hidden="true">&darr;</span>
           </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">원인</span>
-            <p class="trouble-case__value">임베딩 생성 스크립트가 상품 설명 텍스트만 사용하고 테마 필드를 포함하지 않음</p>
+
+          <div class="architecture-runtime-flow">
+            <div class="architecture-node architecture-node--user">
+              <span>INPUT</span>
+              <strong>사용자 조건</strong>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-node">
+              <span>USER INTERFACE</span>
+              <strong>사용자 화면</strong>
+              <small>React</small>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-node">
+              <span>APPLICATION API</span>
+              <strong>서비스 연결 계층</strong>
+              <small>FastAPI</small>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-agent">
+              <div class="architecture-node architecture-node--agent">
+                <span>AI RECOMMENDATION</span>
+                <strong>추천 Agent</strong>
+                <small>LangChain</small>
+              </div>
+              <div class="architecture-model-link">
+                <span>LLM · Ollama</span>
+              </div>
+            </div>
+            <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+            <div class="architecture-node architecture-node--result">
+              <span>OUTPUT</span>
+              <strong>추천 결과</strong>
+              <small>사용자 화면에 제공</small>
+            </div>
           </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">해결</span>
-            <p class="trouble-case__value">테마 필드를 포함해 전체 상품을 재임베딩하고, 같은 평가 방법(Precision@k, Hit Rate, MRR)으로 수정 전/후를 비교하는 스크립트(<code>theme_fix_before_after.py</code>) 작성</p>
-          </div>
-          <div class="trouble-case__row">
-            <span class="trouble-case__label">결과</span>
-            <p class="trouble-case__value">재라벨링이 끝나는 대로 최종 개선폭을 공개할 예정 (진행 중)</p>
+
+          <figcaption id="architecture-caption">데이터 검색과 사실 조회는 Agent가 필요한 시점에 각각 연결합니다.</figcaption>
+        </figure>
+
+        <div class="architecture-principles">
+          <article>
+            <h3>검색과 사실 데이터 분리</h3>
+            <p>벡터 검색은 관련 상품을 찾고, 보수·위험등급·수익률은 정형 카탈로그에서 가져옵니다. 자연어 생성이 금융 수치를 대신 만들지 않도록 한 설계입니다.</p>
+          </article>
+          <article>
+            <h3>Agent와 규칙 기반 처리 분리</h3>
+            <p>Agent는 질의 해석과 후보 탐색을 맡고, 테마 조회·위험 필터·기간별 정렬은 코드로 처리합니다. 검색의 유연성과 결과의 일관성을 함께 고려했습니다.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="evaluation" class="section section-alt">
+    <section id="implementation" class="section section-alt">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">EVALUATION</p>
-          <h2>How well?</h2>
-          <p class="section-sub">검색 정확도 개선 결과</p>
-          <p>
-            18개 질의에 대해 사람이 직접 관련도를 Y/N으로 라벨링하고, Precision@10 · Hit Rate · MRR을 측정했습니다. Hit Rate는 Wilson 신뢰구간, Precision·MRR은 부트스트랩으로 95% 신뢰구간을 함께 계산했습니다.
-          </p>
+          <p class="eyebrow">PROJECT / IMPLEMENTATION</p>
+          <h2>데이터 처리와 핵심 구현</h2>
+          <p class="section-sub">검색은 관련 후보를 찾고, 정형 카탈로그와 결정론적 코드가 금융 사실과 조건 처리를 맡도록 책임을 분리했습니다.</p>
         </div>
 
-        <div class="bar-chart">
-          <div class="bar-chart__axis">
-            <span>1.00</span>
-            <span>0.75</span>
-            <span>0.50</span>
-            <span>0.25</span>
-            <span>0.00</span>
-          </div>
-          <div class="bar-chart__bar">
-            <span class="bar-chart__value">0.639</span>
-            <div class="bar-chart__fill" style="height: 63.9%;"></div>
-            <span class="bar-chart__label">개선 전</span>
-          </div>
-          <div class="bar-chart__bar bar-chart__bar--after">
-            <span class="bar-chart__value">0.872</span>
-            <div class="bar-chart__fill" style="height: 87.2%;"></div>
-            <span class="bar-chart__label">개선 후</span>
-          </div>
-        </div>
+        <div class="implementation-layout">
+          <div class="implementation-main">
+            <div class="data-pipeline">
+              <span class="record-label">DATA PREPARATION</span>
+              <ol>
+                <li><strong>공시 엑셀</strong><span>상품 원천 데이터</span></li>
+                <li><strong>정규화</strong><span>Markdown 문서 + products.json</span></li>
+                <li><strong>청킹·임베딩</strong><span>100자 청크 · 10자 overlap · bge-m3</span></li>
+                <li><strong>인덱싱</strong><span>PostgreSQL + pgvector</span></li>
+              </ol>
+              <p>짧은 청크로 후보를 검색한 뒤 상품 단위로 중복을 제거하고, 응답에 필요한 문서 정보를 다시 불러오는 방식으로 구성했습니다.</p>
+            </div>
 
-        <div class="feature-list feature-list--spaced">
-          <article class="feature-item">
-            <div class="feature-item__id">01</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">Hit Rate@10: 88.9% → 100% / MRR: 0.844 → 0.911 (청크 2,000자 → 100자)</p>
+            <div class="problem-record">
+              <span class="record-label">ENGINEERING DECISION</span>
+              <h3>금융 사실 필드의 생성 방지</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>모델이 상품명, 보수, 위험등급 같은 값을 답변 문장에서 잘못 옮기거나 생성할 수 있음.</dd></div>
+                <div><dt>Cause</dt><dd>검색과 자연어 생성만으로는 정확한 상품 식별과 수치 복사를 보장하기 어려움.</dd></div>
+                <div><dt>Solution</dt><dd>검색 결과에서 상품 ID를 확인하고, ID가 매칭되면 <code>products.json</code>의 정형 필드로 응답을 보완. 위험 필터와 기간별 정렬은 코드에서 처리.</dd></div>
+                <div><dt>Result</dt><dd>상품 설명은 Agent가 담당하고, 핵심 사실은 카탈로그가 담당하도록 경계를 분리했습니다. ID를 확인할 수 없는 경우 잘못된 상품에 임의로 연결하지 않습니다.</dd></div>
+              </dl>
             </div>
-          </article>
-          <article class="feature-item">
-            <div class="feature-item__id">02</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">17개 투자 테마 전체 커버리지 평가(18개 질의)에서는 Hit Rate 88.9%(16/18), MRR 0.80을 기록했습니다. 상품 수가 적은 '기타'·'소비재' 테마는 실패했습니다.</p>
-            </div>
-          </article>
+          </div>
+
+          <aside class="tech-register" aria-label="기술 구성">
+            <h3>기술 구성</h3>
+            <dl>
+              <div><dt>Agent</dt><dd>LangChain 1.0 · <code>create_agent</code></dd></div>
+              <div><dt>LLM</dt><dd>Ollama · Kanana 1.5 2.1B</dd></div>
+              <div><dt>Embedding</dt><dd>bge-m3</dd></div>
+              <div><dt>Database</dt><dd>PostgreSQL · pgvector</dd></div>
+              <div><dt>API</dt><dd>Python · FastAPI</dd></div>
+              <div><dt>Frontend</dt><dd>React · TypeScript · Vite · Tailwind CSS v4</dd></div>
+              <div><dt>Data tools</dt><dd>pandas · openpyxl · requests · BeautifulSoup4</dd></div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section id="retrospective" class="section">
+    <section id="evaluation" class="section">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">RETROSPECTIVE</p>
-          <h2>What next?</h2>
-          <p class="section-sub">한계점 및 향후 개선 방향</p>
+          <p class="eyebrow">PROJECT / EVALUATION</p>
+          <h2>검색 설정 평가</h2>
+          <p class="section-sub">18개 질의의 관련도를 사람이 Y/N으로 라벨링했습니다. 아래 청크 크기 비교는 검색 품질 실험이며 투자 성과 평가가 아닙니다.</p>
         </div>
 
-        <div class="feature-list">
-          <article class="feature-item">
-            <div class="feature-item__id">01</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">단기 수익률 크롤링을 매일 수동 실행해야 데이터가 최신 상태로 유지됩니다 — 갱신 자동화(스케줄러)가 필요합니다.</p>
+        <div class="evaluation-layout">
+          <div class="metric-chart" role="img" aria-label="Precision at 10이 2,000자 청크의 63.9%에서 100자 청크의 87.2%로 증가">
+            <div class="metric-chart__heading">
+              <span class="record-label">CHUNK SIZE EXPERIMENT</span>
+              <strong>Precision@10</strong>
             </div>
-          </article>
-          <article class="feature-item">
-            <div class="feature-item__id">02</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">상품 수가 적은 '기타'·'소비재' 테마는 검색 정확도가 낮아, 더 다양한 질의에 대한 성능 검증과 테마 재분류가 필요합니다.</p>
+            <div class="metric-bar-row">
+              <span>2,000자</span>
+              <div class="metric-bar"><i style="width: 63.9%"></i></div>
+              <strong>63.9%</strong>
             </div>
-          </article>
-          <article class="feature-item">
-            <div class="feature-item__id">03</div>
-            <div class="feature-item__body">
-              <p class="feature-item__desc">구조화 로깅, 인증, Docker 기반 배포 자동화 같은 운영 요소가 아직 보완되지 않았습니다.</p>
+            <div class="metric-bar-row metric-bar-row--after">
+              <span>100자</span>
+              <div class="metric-bar"><i style="width: 87.2%"></i></div>
+              <strong>87.2%</strong>
             </div>
-          </article>
+            <p>100자 청크 설정 · 10자 overlap</p>
+          </div>
+
+          <div class="metric-table-wrap">
+            <table class="metric-table">
+              <thead><tr><th>Metric</th><th>2,000자</th><th>100자</th></tr></thead>
+              <tbody>
+                <tr><th>Precision@10</th><td>63.9%</td><td class="metric-improved">87.2%</td></tr>
+                <tr><th>Hit Rate@10</th><td>88.9%</td><td class="metric-improved">100%</td></tr>
+                <tr><th>MRR</th><td>0.844</td><td class="metric-improved">0.911</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
+
+        <div class="evaluation-method">
+          <strong>평가 방법</strong>
+          <p>Hit Rate@10은 Wilson 신뢰구간, Precision@10과 MRR은 부트스트랩 방식으로 95% 신뢰구간을 계산했습니다. 해당 결과는 18개 라벨링 질의에 대한 검색 후보 관련도만 나타냅니다.</p>
+        </div>
+
+        <div class="theme-evaluation">
+          <div>
+            <span class="record-label">SEPARATE THEME-COVERAGE RUN</span>
+            <h3>테마 커버리지 평가</h3>
+            <p>별도 18개 질의 실험입니다. 청크 크기 비교 결과와 합산하지 않았습니다.</p>
+          </div>
+          <div class="theme-evaluation__metrics">
+            <div><span>Hit Rate@10</span><strong>88.9% <small>(16 / 18)</small></strong></div>
+            <div><span>MRR</span><strong>0.80</strong></div>
+          </div>
+          <p class="theme-evaluation__note">이 실험에서는 ‘기타’·‘소비재’ 질의의 검색 실패가 확인됐습니다.</p>
+        </div>
+        <p class="evaluation-caveat">개인별 상품 적합성, 투자 판단의 질, 실제 수익률을 검증한 결과는 아닙니다.</p>
       </div>
     </section>
 
+    <section id="discussion" class="section section-alt">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / DISCUSSION</p>
+          <h2>한계와 후속 과제</h2>
+        </div>
+
+        <div class="discussion-list">
+          <div><h3>검색 검증 범위</h3><p>평가 질의 수가 18개로 제한적이며, 테마별 실패 사례에 대한 추가 라벨링과 재평가가 필요합니다.</p></div>
+          <div><h3>데이터 갱신</h3><p>단기 수익률 수집은 일 단위로 실행해야 하며, 갱신 후에는 API 서버를 재시작해야 새 스냅샷을 반영합니다. 실행 일정과 인덱스 동기화의 자동화가 남아 있습니다.</p></div>
+          <div><h3>운영 준비</h3><p>README에는 공개 배포 주소가 기재되어 있지 않습니다. 인증, 운영 로깅, 배포 자동화 등은 추가 구현 및 검증이 필요한 범위입니다.</p></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="../script.js"></script>

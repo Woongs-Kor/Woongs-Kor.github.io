@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EatWise OCR Price Compare | Jiwoong Kim AI Engineer Portfolio" />
+  <title>EatWise · OCR Price Compare | Jiwoong Kim</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="detail-page project-record ocr-price-page">
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <strong>KJW Archive</strong>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Project navigation">
+    <div class="sidebar-scroll">
+      <section class="sidebar-group">
+        <h1>PROJECT</h1>
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#discussion">Discussion</a>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-group">
+        <h2>LINKS</h2>
+        <a href="https://github.com/GOORM-team-02/ocr-price-compare" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/shorts/AbGvId-CgKM" target="_blank" rel="noreferrer">Demo Video</a>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-group">
+        <h2>NAVIGATE</h2>
+        <a href="../index.html#projects and research" class="back-link">Back to Projects</a>
+      </section>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="detail-head">
+      <div class="content-wrap">
+        <p class="eyebrow">AIA-002</p>
+        <h1 class="detail-title">EatWise</h1>
+        <p class="detail-sub">전자 가격표 이미지에서 상품 정보를 인식해 영양성분과 온라인 가격을 비교하는 팀 프로젝트</p>
+      </div>
+    </header>
+
+    <section id="overview" class="section ocr-overview">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / OVERVIEW</p>
+          <h2>프로젝트 개요</h2>
+          <p class="section-sub">마트 전자 가격표를 촬영해 상품 정보를 정리하고, 영양성분과 온라인 가격을 살펴볼 수 있도록 기획했습니다.</p>
+        </div>
+
+        <div class="ocr-overview-register" aria-label="프로젝트 요약">
+          <div>
+            <span>INPUT</span>
+            <strong>전자 가격표 이미지</strong>
+          </div>
+          <div>
+            <span>EXTRACTED FIELDS</span>
+            <strong>상품명 · 제조사 · 가격</strong>
+          </div>
+          <div>
+            <span>NUTRITION</span>
+            <strong>영양성분 정보</strong>
+          </div>
+          <div>
+            <span>TEAM ROLE</span>
+            <strong>팀장 · UI/UX · 기획</strong>
+          </div>
+        </div>
+
+        <div class="ocr-overview-grid">
+          <div class="ocr-overview-copy">
+            <div class="ocr-copy-block">
+              <h3>개발 배경과 목적</h3>
+              <p>상품마다 다른 가격과 영양성분을 여러 화면에서 찾아 비교하는 번거로움을 줄이고자 했습니다. 전자 가격표 이미지에서 상품 정보를 읽고, 제품 정보와 온라인 가격을 한 흐름에서 확인하는 서비스를 구성했습니다.</p>
+            </div>
+            <dl class="ocr-overview-facts">
+              <div><dt>프로젝트 형태</dt><dd>4인 팀 프로젝트</dd></div>
+              <div><dt>담당 역할</dt><dd>팀장 · UI/UX · 기획</dd></div>
+              <div><dt>기술 구성</dt><dd>OpenCV · PaddleOCR · Gemini API · FastAPI · Streamlit · Firebase</dd></div>
+            </dl>
+            <p class="ocr-disclaimer">상품 정보와 온라인 가격은 비교를 돕기 위한 참고 정보입니다.</p>
+          </div>
+
+          <figure class="ocr-overview-visual" aria-labelledby="ocr-overview-caption">
+            <div class="file-meta">
+              <span>WORKFLOW</span>
+              <span>IMAGE TO COMPARISON</span>
+            </div>
+            <div class="ocr-overview-flow">
+              <div class="ocr-flow-block ocr-flow-block--input">
+                <span>INPUT</span>
+                <strong>전자 가격표</strong>
+                <small>촬영 · 업로드</small>
+              </div>
+              <span class="ocr-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ocr-flow-block ocr-flow-block--process">
+                <span>RECOGNITION</span>
+                <strong>OCR · LLM</strong>
+                <small>상품 정보 정리</small>
+              </div>
+              <span class="ocr-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ocr-flow-block ocr-flow-block--output">
+                <span>RESULT</span>
+                <strong>상품 비교</strong>
+                <small>영양 · 가격</small>
+              </div>
+            </div>
+            <figcaption id="ocr-overview-caption">전자 가격표 입력부터 상품 정보 비교까지의 사용자 흐름</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt ocr-features">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / FEATURES</p>
+          <h2>주요 기능</h2>
+          <p class="section-sub">촬영부터 정보 확인과 상품 비교까지 하나의 서비스 흐름으로 연결합니다.</p>
+        </div>
+
+        <div class="ocr-feature-primary">
+          <div class="ocr-feature-copy">
+            <p class="record-label">CORE FEATURE</p>
+            <h3>촬영 기반 상품 정보 인식</h3>
+            <p class="ocr-feature-intro">전자 가격표를 촬영하거나 이미지를 업로드하면 상품명·제조사·가격을 추출하고, 영양정보와 온라인 가격을 함께 비교할 수 있습니다.</p>
+            <ul class="ocr-feature-points">
+              <li>
+                <strong>이미지로 시작</strong>
+                <span>카메라 촬영 또는 이미지 업로드를 지원합니다.</span>
+              </li>
+              <li>
+                <strong>인식 내용 확인</strong>
+                <span>원본 이미지와 추출한 텍스트를 확인할 수 있습니다.</span>
+              </li>
+              <li>
+                <strong>비교 결과 시각화</strong>
+                <span>상품 정보는 표로, 영양성분과 가격은 차트로 살펴봅니다.</span>
+              </li>
+            </ul>
+            <a class="ocr-demo-link" href="https://www.youtube.com/shorts/AbGvId-CgKM" target="_blank" rel="noreferrer">
+              <span>DEMO VIDEO</span>
+              <strong>시연 영상 보기 <span aria-hidden="true">&rarr;</span></strong>
+            </a>
+          </div>
+
+          <figure class="ocr-feature-visual" aria-labelledby="ocr-feature-caption">
+            <div class="file-meta">
+              <span>USER FLOW</span>
+              <span>SCAN · ORGANIZE · COMPARE</span>
+            </div>
+            <div class="ocr-feature-flow">
+              <div class="ocr-feature-stage">
+                <span class="record-label">01 / SCAN</span>
+                <strong>가격표 이미지</strong>
+                <span>카메라 · 파일 업로드</span>
+              </div>
+              <span class="ocr-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ocr-feature-stage">
+                <span class="record-label">02 / ORGANIZE</span>
+                <strong>상품 정보</strong>
+                <span>상품명 · 제조사 · 가격</span>
+              </div>
+              <span class="ocr-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ocr-feature-stage">
+                <span class="record-label">03 / COMPARE</span>
+                <strong>비교 결과</strong>
+                <span>영양성분 · 온라인 가격</span>
+              </div>
+            </div>
+            <figcaption id="ocr-feature-caption">실제 화면에서는 인식 결과와 비교 정보를 표와 차트로 확인합니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="ocr-feature-secondary">
+          <article class="ocr-feature-nutrition">
+            <p class="record-label">NUTRITION</p>
+            <h3>영양성분 비교</h3>
+            <p>칼로리와 주요 영양 항목을 정리해 상품 간 차이를 확인할 수 있습니다.</p>
+            <ul aria-label="비교하는 영양 항목">
+              <li>칼로리</li>
+              <li>탄수화물</li>
+              <li>당류</li>
+              <li>단백질</li>
+              <li>지방</li>
+              <li>나트륨</li>
+            </ul>
+            <span class="ocr-feature-note">용량 정규화 막대그래프 · 평균·최저값 강조</span>
+          </article>
+          <article class="ocr-feature-price">
+            <p class="record-label">PRICE & HISTORY</p>
+            <h3>온라인 가격과 분석 이력</h3>
+            <p>다나와 연동 상품 가격을 확인하고, 분석에 사용한 정보와 이력을 저장합니다.</p>
+            <div class="ocr-feature-facts">
+              <div><strong>가격 비교</strong><span>온라인 상품 가격</span></div>
+              <div><strong>이력 저장</strong><span>Firebase 기반 기록</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section ocr-architecture">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / ARCHITECTURE</p>
+          <h2>시스템 구성</h2>
+          <p class="section-sub">이미지 인식과 상품 정보 정리, 가격 비교를 거쳐 결과와 분석 이력을 제공합니다.</p>
+        </div>
+
+        <figure class="ocr-architecture-map" aria-labelledby="ocr-architecture-caption">
+          <ol class="ocr-architecture-flow">
+            <li>
+              <span>01 · INPUT</span>
+              <strong>이미지 입력</strong>
+              <small>촬영 · 업로드<br>Streamlit</small>
+            </li>
+            <li>
+              <span>02 · REQUEST</span>
+              <strong>요청 처리</strong>
+              <small>서비스 API<br>FastAPI</small>
+            </li>
+            <li>
+              <span>03 · OCR</span>
+              <strong>이미지 인식</strong>
+              <small>전처리 · 문자 인식<br>OpenCV · PaddleOCR</small>
+            </li>
+            <li>
+              <span>04 · STRUCTURE</span>
+              <strong>정보 정리</strong>
+              <small>정규식 · JSON 구조화<br>Gemini API</small>
+            </li>
+            <li>
+              <span>05 · LOOKUP</span>
+              <strong>상품·가격 조회</strong>
+              <small>온라인 상품 정보<br>다나와 연동</small>
+            </li>
+            <li>
+              <span>06 · RESULT</span>
+              <strong>비교 결과</strong>
+              <small>표 · 차트<br>Streamlit</small>
+            </li>
+          </ol>
+          <div class="ocr-architecture-storage">
+            <span>ANALYSIS HISTORY</span>
+            <strong>Firebase</strong>
+            <small>사용자 정보 · 업로드 이미지 · 비교 이력 저장</small>
+          </div>
+          <figcaption id="ocr-architecture-caption">OCR로 읽은 상품 정보를 정리한 뒤 가격·영양 비교에 연결하는 구조</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="implementation" class="section section-alt ocr-implementation">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / IMPLEMENTATION</p>
+          <h2>구현 방식과 역할</h2>
+          <p class="section-sub">이미지 전처리와 OCR, LLM 기반 정보 정리, 비교 화면을 연결했습니다.</p>
+        </div>
+
+        <div class="ocr-implementation-grid">
+          <article class="ocr-decision">
+            <p class="record-label">ENGINEERING DECISION</p>
+            <h3>인식 결과를 상품 정보로 정리</h3>
+            <dl>
+              <div>
+                <dt>Problem</dt>
+                <dd>OCR 텍스트에 오탈자, 띄어쓰기 오류, 불완전한 인식 결과가 포함될 수 있습니다.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>정규식으로 정보를 분리하고 Gemini API를 이용해 상품명·제조사·제품 유형을 JSON 형태로 정리합니다.</dd>
+              </div>
+              <div>
+                <dt>Use</dt>
+                <dd>정리된 상품 정보를 온라인 가격 조회와 영양정보 비교에 활용합니다.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <aside class="ocr-stack" aria-label="기술 구성">
+            <h3>기술 구성</h3>
+            <dl>
+              <div><dt>이미지 처리</dt><dd>OpenCV</dd></div>
+              <div><dt>문자 인식</dt><dd>PaddleOCR</dd></div>
+              <div><dt>정보 구조화</dt><dd>정규식 · Gemini API</dd></div>
+              <div><dt>API · UI</dt><dd>FastAPI · Streamlit</dd></div>
+              <div><dt>가격 조회</dt><dd>다나와 API · requests · BeautifulSoup</dd></div>
+              <div><dt>저장소</dt><dd>Firebase</dd></div>
+            </dl>
+            <p>저의 담당 범위는 팀장·UI/UX·기획입니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" class="section ocr-evaluation">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / EVALUATION</p>
+          <h2>인식 품질 검증</h2>
+          <p class="section-sub">OCR 문자 결과와 상품 정보 추출 결과를 정답 라벨과 비교하도록 평가 코드를 구성했습니다.</p>
+        </div>
+
+        <div class="ocr-evaluation-grid">
+          <article>
+            <span class="record-label">TEXT RECOGNITION</span>
+            <h3>문자 인식 비교</h3>
+            <p>라벨 이미지의 정답 텍스트와 OCR 결과를 비교합니다.</p>
+          </article>
+          <article>
+            <span class="record-label">PRODUCT FIELDS</span>
+            <h3>상품 정보 추출</h3>
+            <p>상품명·제조사·제품 유형의 추출 결과를 Precision, Recall, F1-score로 확인합니다.</p>
+          </article>
+        </div>
+        <p class="ocr-evaluation-note">저장소에 요약 성능 수치가 기재되어 있지 않아 결과값은 표시하지 않았습니다.</p>
+      </div>
+    </section>
+
+    <section id="discussion" class="section section-alt ocr-discussion">
+      <div class="content-wrap">
+        <div class="section-header">
+          <p class="eyebrow">PROJECT / DISCUSSION</p>
+          <h2>한계와 후속 과제</h2>
+        </div>
+        <div class="ocr-discussion-list">
+          <div>
+            <h3>가격 데이터 범위</h3>
+            <p>가격 출처를 넓히고 수집 시점과 갱신 주기를 명확히 하는 작업이 남아 있습니다.</p>
+          </div>
+          <div>
+            <h3>인식 결과 검증</h3>
+            <p>가격표의 촬영 조건과 표기 형태에 따른 인식 품질을 더 다양한 데이터로 확인할 필요가 있습니다.</p>
+          </div>
+          <div>
+            <h3>상품 연결 품질</h3>
+            <p>정리된 상품명과 온라인 상품의 연결이 올바른지 추가 검증하는 것이 후속 과제입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>
