@@ -25,21 +25,13 @@
   <aside class="sidebar" aria-label="Project navigation">
     <div class="sidebar-scroll">
       <section class="sidebar-group">
-        <h1>PROJECT</h1>
+        <h1>INDEX</h1>
         <a href="#overview">Overview</a>
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
         <a href="#implementation">Implementation</a>
         <a href="#evaluation">Evaluation</a>
         <a href="#discussion">Discussion</a>
-      </section>
-
-      <div class="sidebar-divider"></div>
-
-      <section class="sidebar-group">
-        <h2>LINKS</h2>
-        <a href="https://github.com/GOORM-team-02/ocr-price-compare" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.youtube.com/shorts/AbGvId-CgKM" target="_blank" rel="noreferrer">Demo Video</a>
       </section>
 
       <div class="sidebar-divider"></div>
@@ -55,7 +47,12 @@
     <header class="detail-head">
       <div class="content-wrap">
         <p class="eyebrow">AIA-002</p>
-        <h1 class="detail-title">EatWise</h1>
+        <div class="detail-title-row">
+          <h1 class="detail-title">EatWise</h1>
+          <div class="repo-links">
+            <a class="repo-link" href="https://github.com/GOORM-team-02/ocr-price-compare" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          </div>
+        </div>
         <p class="detail-sub">전자 가격표 이미지에서 상품 정보를 인식해 영양성분과 온라인 가격을 비교하는 팀 프로젝트</p>
       </div>
     </header>
@@ -63,44 +60,12 @@
     <section id="overview" class="section ocr-overview">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / OVERVIEW</p>
+          <p class="eyebrow">OVERVIEW</p>
           <h2>프로젝트 개요</h2>
           <p class="section-sub">마트 전자 가격표를 촬영해 상품 정보를 정리하고, 영양성분과 온라인 가격을 살펴볼 수 있도록 기획했습니다.</p>
         </div>
 
-        <div class="ocr-overview-register" aria-label="프로젝트 요약">
-          <div>
-            <span>INPUT</span>
-            <strong>전자 가격표 이미지</strong>
-          </div>
-          <div>
-            <span>EXTRACTED FIELDS</span>
-            <strong>상품명 · 제조사 · 가격</strong>
-          </div>
-          <div>
-            <span>NUTRITION</span>
-            <strong>영양성분 정보</strong>
-          </div>
-          <div>
-            <span>TEAM ROLE</span>
-            <strong>팀장 · UI/UX · 기획</strong>
-          </div>
-        </div>
-
         <div class="ocr-overview-grid">
-          <div class="ocr-overview-copy">
-            <div class="ocr-copy-block">
-              <h3>개발 배경과 목적</h3>
-              <p>상품마다 다른 가격과 영양성분을 여러 화면에서 찾아 비교하는 번거로움을 줄이고자 했습니다. 전자 가격표 이미지에서 상품 정보를 읽고, 제품 정보와 온라인 가격을 한 흐름에서 확인하는 서비스를 구성했습니다.</p>
-            </div>
-            <dl class="ocr-overview-facts">
-              <div><dt>프로젝트 형태</dt><dd>4인 팀 프로젝트</dd></div>
-              <div><dt>담당 역할</dt><dd>팀장 · UI/UX · 기획</dd></div>
-              <div><dt>기술 구성</dt><dd>OpenCV · PaddleOCR · Gemini API · FastAPI · Streamlit · Firebase</dd></div>
-            </dl>
-            <p class="ocr-disclaimer">상품 정보와 온라인 가격은 비교를 돕기 위한 참고 정보입니다.</p>
-          </div>
-
           <figure class="ocr-overview-visual" aria-labelledby="ocr-overview-caption">
             <div class="file-meta">
               <span>WORKFLOW</span>
@@ -127,6 +92,35 @@
             </div>
             <figcaption id="ocr-overview-caption">전자 가격표 입력부터 상품 정보 비교까지의 사용자 흐름</figcaption>
           </figure>
+
+          <aside class="overview-aside ocr-overview-aside">
+            <div class="stat-block stat-block--summary">
+              <p class="stat-block__label">PROJECT SUMMARY</p>
+              <p class="stat-block__text">전자 가격표 이미지를 바탕으로 상품 정보를 인식하고, 영양성분과 온라인 가격을 한 흐름에서 비교하는 팀 프로젝트입니다.</p>
+            </div>
+
+            <div class="ocr-overview-register" aria-label="프로젝트 주요 입력과 출력">
+              <div>
+                <span>INPUT</span>
+                <strong>전자 가격표 이미지</strong>
+              </div>
+              <div>
+                <span>EXTRACTED FIELDS</span>
+                <strong>상품명 · 제조사 · 가격</strong>
+              </div>
+              <div>
+                <span>COMPARISON</span>
+                <strong>영양성분 · 온라인 가격</strong>
+              </div>
+            </div>
+
+            <dl class="ocr-overview-facts">
+              <div><dt>팀 구성</dt><dd>4인 팀 프로젝트</dd></div>
+              <div><dt>담당 역할</dt><dd>팀장 · UI/UX · 기획</dd></div>
+              <div><dt>기술 구성</dt><dd>OpenCV · PaddleOCR · Gemini API · FastAPI · Streamlit · Firebase</dd></div>
+            </dl>
+            <p class="ocr-disclaimer">상품 정보와 온라인 가격은 비교를 돕기 위한 참고 정보입니다.</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -134,7 +128,7 @@
     <section id="features" class="section section-alt ocr-features">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / FEATURES</p>
+          <p class="eyebrow">FEATURES</p>
           <h2>주요 기능</h2>
           <p class="section-sub">촬영부터 정보 확인과 상품 비교까지 하나의 서비스 흐름으로 연결합니다.</p>
         </div>
@@ -223,7 +217,7 @@
     <section id="architecture" class="section ocr-architecture">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / ARCHITECTURE</p>
+          <p class="eyebrow">ARCHITECTURE</p>
           <h2>시스템 구성</h2>
           <p class="section-sub">이미지 인식과 상품 정보 정리, 가격 비교를 거쳐 결과와 분석 이력을 제공합니다.</p>
         </div>
@@ -274,7 +268,7 @@
     <section id="implementation" class="section section-alt ocr-implementation">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / IMPLEMENTATION</p>
+          <p class="eyebrow">IMPLEMENTATION</p>
           <h2>구현 방식과 역할</h2>
           <p class="section-sub">이미지 전처리와 OCR, LLM 기반 정보 정리, 비교 화면을 연결했습니다.</p>
         </div>
@@ -318,7 +312,7 @@
     <section id="evaluation" class="section ocr-evaluation">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / EVALUATION</p>
+          <p class="eyebrow">EVALUATION</p>
           <h2>인식 품질 검증</h2>
           <p class="section-sub">OCR 문자 결과와 상품 정보 추출 결과를 정답 라벨과 비교하도록 평가 코드를 구성했습니다.</p>
         </div>
@@ -342,7 +336,7 @@
     <section id="discussion" class="section section-alt ocr-discussion">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / DISCUSSION</p>
+          <p class="eyebrow">DISCUSSION</p>
           <h2>한계와 후속 과제</h2>
         </div>
         <div class="ocr-discussion-list">

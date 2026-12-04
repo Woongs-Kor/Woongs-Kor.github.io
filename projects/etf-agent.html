@@ -25,20 +25,13 @@
   <aside class="sidebar" aria-label="Project navigation">
     <div class="sidebar-scroll">
       <section class="sidebar-group">
-        <h1>PROJECT</h1>
+        <h1>INDEX</h1>
         <a href="#overview">Overview</a>
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
         <a href="#implementation">Implementation</a>
         <a href="#evaluation">Evaluation</a>
         <a href="#discussion">Discussion</a>
-      </section>
-
-      <div class="sidebar-divider"></div>
-
-      <section class="sidebar-group">
-        <h2>LINKS</h2>
-        <a href="https://github.com/Woongs-Kor/etf-advisor-agent" target="_blank" rel="noreferrer">GitHub</a>
       </section>
 
       <div class="sidebar-divider"></div>
@@ -54,7 +47,12 @@
     <header class="detail-head">
       <div class="content-wrap">
         <p class="eyebrow">AIA-001</p>
-        <h1 class="detail-title">ETF Advisor Agent</h1>
+        <div class="detail-title-row">
+          <h1 class="detail-title">ETF Advisor Agent</h1>
+          <div class="repo-links">
+            <a class="repo-link" href="https://github.com/Woongs-Kor/etf-advisor-agent" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          </div>
+        </div>
         <p class="detail-sub">광주은행 DC형 퇴직연금 편입 가능 ETF·펀드의 검색과 비교를 돕는 개인 프로젝트</p>
       </div>
     </header>
@@ -62,52 +60,50 @@
     <section id="overview" class="section etf-overview">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / OVERVIEW</p>
+          <p class="eyebrow">OVERVIEW</p>
           <h2>프로젝트 개요</h2>
           <p class="section-sub">수백 개의 퇴직연금 상품을 탐색하고 비교할 수 있도록 자연어 검색과 정형 상품 카탈로그를 결합했습니다.</p>
         </div>
 
-        <div class="etf-overview-register" aria-label="핵심 프로젝트 정보">
-          <div>
-            <span>PRODUCT CATALOG</span>
-            <strong>435개 ETF · 펀드</strong>
-          </div>
-          <div>
-            <span>THEME SCOPE</span>
-            <strong>17개 테마</strong>
-          </div>
-          <div>
-            <span>PRECISION@10</span>
-            <strong>63.9% → 87.2%</strong>
-          </div>
-          <div>
-            <span>ROLE</span>
-            <strong>기획부터 평가까지 1인 개발</strong>
-          </div>
-        </div>
-
-        <div class="record-overview-grid">
-          <div class="record-overview-copy">
-            <div class="record-copy-block">
-              <h3>개발 배경과 목적</h3>
-              <p>DC형 퇴직연금 가입자는 위험등급, 보수, 수익률, 투자 테마가 서로 다른 수백 개 상품 중에서 직접 선택해야 합니다. 이 프로젝트는 상품을 찾고 비교하는 과정을 돕는 정보 제공 도구로, 투자자문이나 매수·매도 판단을 목적으로 하지 않습니다.</p>
-            </div>
-            <dl class="record-facts">
-              <div><dt>개발 기간</dt><dd>2026.08 - Present</dd></div>
-              <div><dt>기여 범위</dt><dd>기획 · 데이터 변환 · API · Agent · 프론트엔드 · 평가</dd></div>
-              <div><dt>기술 구성</dt><dd>React · TypeScript · FastAPI · PostgreSQL/pgvector · Ollama</dd></div>
-            </dl>
-            <p class="record-disclaimer">광주은행·JB금융지주와 무관한 개인 프로젝트입니다. 상품 정보는 참고용이며 투자 판단을 대신하지 않습니다.</p>
-          </div>
-
+        <div class="record-overview-grid etf-overview-layout">
           <figure class="media-box media-box--wide record-overview-figure">
             <div class="file-meta">
-              <span>eft_agent.png</span>
+              <span>etf-advisor-agent.png</span>
               <span>PROJECT OVERVIEW</span>
             </div>
-            <img class="media-photo media-photo--contain" src="../assets/eft_agent.png" alt="ETF Advisor Agent의 데이터 적재, 사용자 화면, API, AI 검색 및 부가 정보 조회 구성도" />
-            <figcaption class="media-caption">프로젝트 구성 개요. 실제 서비스 화면 캡처는 아니며, 상세한 데이터 흐름은 Architecture에서 설명합니다.</figcaption>
+            <img class="media-photo media-photo--natural" src="../assets/etf-advisor-agent.png" alt="React 화면에서 FastAPI REST API와 LangChain Agent를 거쳐 벡터 검색 및 정형 상품 카탈로그로 추천 결과를 만드는 시스템 구성도" />
+            <figcaption class="media-caption">AI 검색은 후보 탐색을, 정형 카탈로그는 상품 사실 확인을 담당합니다.</figcaption>
           </figure>
+
+          <aside class="overview-aside etf-overview-aside">
+            <div class="stat-block stat-block--summary">
+              <p class="stat-block__label">PROJECT SUMMARY</p>
+              <p class="stat-block__text">수백 개의 퇴직연금 상품을 자연어로 탐색하고 비교하는 정보 제공 도구입니다. 투자자문이나 매수·매도 판단을 목적으로 하지 않습니다.</p>
+            </div>
+
+            <div class="etf-overview-register" aria-label="핵심 프로젝트 지표">
+              <div>
+                <span>PRODUCT CATALOG</span>
+                <strong>435개 ETF · 펀드</strong>
+              </div>
+              <div>
+                <span>THEME SCOPE</span>
+                <strong>17개 테마</strong>
+              </div>
+              <div>
+                <span>PRECISION@10</span>
+                <strong>63.9% → 87.2%</strong>
+              </div>
+            </div>
+
+            <dl class="record-facts etf-overview-facts">
+              <div><dt>개발 기간</dt><dd>2026.08 - Present</dd></div>
+              <div><dt>개발 범위</dt><dd>기획부터 API · Agent · 프론트엔드 · 평가까지 1인 개발</dd></div>
+              <div><dt>기술 구성</dt><dd>React · TypeScript · REST API (FastAPI) · PostgreSQL/pgvector · Ollama</dd></div>
+            </dl>
+
+            <p class="record-disclaimer">광주은행·JB금융지주와 무관한 개인 프로젝트입니다. 상품 정보는 참고용이며 투자 판단을 대신하지 않습니다.</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -115,7 +111,7 @@
     <section id="features" class="section section-alt">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / FEATURES</p>
+          <p class="eyebrow">FEATURES</p>
           <h2>주요 기능</h2>
           <p class="section-sub">투자성향과 관심 테마를 바탕으로 상품을 추천하고, 테마 탐색과 상품별 정보 확인을 제공합니다.</p>
         </div>
@@ -208,7 +204,7 @@
     <section id="architecture" class="section architecture-section">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / ARCHITECTURE</p>
+          <p class="eyebrow">ARCHITECTURE</p>
           <h2>시스템 구성과 데이터 흐름</h2>
           <p class="section-sub">상품 데이터를 준비해 검색·추천에 연결하고, 결과를 사용자 화면으로 전달하는 구조입니다.</p>
         </div>
@@ -300,7 +296,7 @@
     <section id="implementation" class="section section-alt">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / IMPLEMENTATION</p>
+          <p class="eyebrow">IMPLEMENTATION</p>
           <h2>데이터 처리와 핵심 구현</h2>
           <p class="section-sub">검색은 관련 후보를 찾고, 정형 카탈로그와 결정론적 코드가 금융 사실과 조건 처리를 맡도록 책임을 분리했습니다.</p>
         </div>
@@ -349,7 +345,7 @@
     <section id="evaluation" class="section">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / EVALUATION</p>
+          <p class="eyebrow">EVALUATION</p>
           <h2>검색 설정 평가</h2>
           <p class="section-sub">18개 질의의 관련도를 사람이 Y/N으로 라벨링했습니다. 아래 청크 크기 비교는 검색 품질 실험이며 투자 성과 평가가 아닙니다.</p>
         </div>
@@ -409,7 +405,7 @@
     <section id="discussion" class="section section-alt">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">PROJECT / DISCUSSION</p>
+          <p class="eyebrow">DISCUSSION</p>
           <h2>한계와 후속 과제</h2>
         </div>
 
