@@ -70,14 +70,41 @@
 
         <div class="overview-split">
           <div class="overview-main">
-            <div class="media-box media-box--wide">
+            <figure class="media-box media-box--wide">
               <div class="file-meta">
-                <span>OVERVIEW.PNG</span>
-                <span>PREVIEW</span>
+                <a href="../assets/ecg_classification_overview.png" download>ecg_classification_overview.png</a>
+                <span>PROJECT OVERVIEW</span>
               </div>
-              <img class="media-photo media-photo--natural" src="../assets/paper_overview.png" alt="단일 리드 모바일 ECG 기반 AF 예측 방법: 입력, 데이터 처리, 세그먼트, ResNet50, 출력 (논문 Fig. 1)" />
-              <p class="media-caption">Fig. 1 from Kim J, et al. J Korean Med Sci. 2024;39(5):e56 (CC BY-NC 4.0)</p>
-            </div>
+              <div class="ecg-overview-diagram">
+                <div class="ecg-overview-stage">
+                  <h3>모바일 ECG 수집</h3>
+                  <div class="ecg-overview-device-image" role="img" aria-label="가슴에 단일 유도 모바일 ECG 기기를 착용한 모습"></div>
+                </div>
+                <span class="ecg-overview-arrow" aria-hidden="true">→</span>
+                <div class="ecg-overview-stage ecg-overview-processing">
+                  <h3>ECG 전처리</h3>
+                  <div class="ecg-overview-signal">
+                    <p>Raw ECG</p>
+                    <div class="ecg-overview-wave ecg-overview-wave--raw" role="img" aria-label="논문에 제시된 단일 유도 원시 ECG 파형"></div>
+                  </div>
+                  <div class="ecg-overview-signal">
+                    <p>Filtered ECG</p>
+                    <div class="ecg-overview-wave ecg-overview-wave--filtered" role="img" aria-label="논문에 제시된 필터링 후 10초 ECG 파형"></div>
+                  </div>
+                </div>
+                <span class="ecg-overview-arrow" aria-hidden="true">→</span>
+                <div class="ecg-overview-stage">
+                  <h3>ResNet50</h3>
+                  <p>심전도 분류</p>
+                </div>
+                <span class="ecg-overview-arrow" aria-hidden="true">→</span>
+                <div class="ecg-overview-stage">
+                  <h3>분류 결과</h3>
+                  <p class="ecg-overview-output">AF / Healthy</p>
+                </div>
+              </div>
+              <figcaption class="media-caption">Kim J, et al. J Korean Med Sci. 2024;39(5):e56 (CC BY-NC 4.0, 재구성) · <a href="../assets/paper_overview.png" target="_blank" rel="noopener">Fig. 1 원본 보기</a></figcaption>
+            </figure>
           </div>
 
           <aside class="overview-aside">
@@ -364,6 +391,11 @@
                 <div class="model-diagram model-diagram--resnet" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               </article>
             </div>
+            <p class="chart-note">
+              <strong>1D ResNet50 구조</strong> · Convolution block → Residual blocks (3, 4, 6, 3) → Dense layer<br />
+              Convolution block · 7×7 Conv → BN → ReLU → MaxPool<br />
+              Residual block · 1×1 → 3×3 → 1×1 Conv + shortcut
+            </p>
 
             <div class="training-block">
               <p class="chart-kicker">TRAINING CONFIGURATION</p>
