@@ -30,15 +30,15 @@
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
         <a href="#implementation">Implementation</a>
-        <a href="#evaluation">Evaluation</a>
+        <a href="#records">Records</a>
         <a href="#discussion">Discussion</a>
       </section>
 
       <div class="sidebar-divider"></div>
 
       <section class="sidebar-group">
-        <h2>NAVIGATE</h2>
-        <a href="../index.html#projects and research" class="back-link">Back to Projects</a>
+        <h2>Navigate</h2>
+        <a href="../index.html#projects and research" class="back-link">← Back to Projects</a>
       </section>
     </div>
   </aside>
@@ -134,69 +134,27 @@
                 <strong>모호한 요청은 추가 확인</strong>
                 <span>조건이 부족하면 바로 추천하지 않고 필요한 내용을 되묻습니다.</span>
               </li>
+              <li>
+                <strong>17개 테마별 상품 탐색</strong>
+                <span>AI 입력 없이 테마를 선택해 관련 상품 목록을 바로 볼 수 있습니다.</span>
+              </li>
+              <li>
+                <strong>구성종목·관련 뉴스 확인</strong>
+                <span>추천 상품의 ETF 편입 종목과 비중, 테마 관련 참고 기사를 볼 수 있습니다.</span>
+              </li>
             </ul>
           </div>
 
           <div class="features-primary__showcase">
             <figure class="feature-demo">
               <div class="file-meta">
-                <span>demo.png / demo.gif</span>
+                <span>etf_demo.png</span>
                 <span>SERVICE DEMO</span>
               </div>
-              <div class="feature-demo__stage" aria-label="서비스 화면 이미지 또는 GIF를 표시할 영역">
-                <span class="record-label">DEMO</span>
-                <strong>서비스 화면</strong>
-                <span>demo.png · demo.gif</span>
-              </div>
+              <img class="feature-demo__img" src="../assets/etf_demo.png" alt="ETF 추천 입력과 결과를 보여주는 서비스 화면" />
               <figcaption>ETF 추천 입력과 결과 화면</figcaption>
             </figure>
-
-            <div class="feature-example">
-              <div class="feature-example__input">
-                <span class="record-label">입력 예시</span>
-                <p>공격투자형 · 반도체 · 노후 대비 · 5년</p>
-              </div>
-              <div class="feature-example__result">
-                <span class="record-label">추천 결과에 표시</span>
-                <p>추천 이유 · 위험등급 · 총보수 · 기간별 수익률</p>
-              </div>
-            </div>
           </div>
-        </div>
-
-        <div class="features-secondary">
-          <article class="feature-theme">
-            <div class="feature-theme__count">
-              <strong>17</strong>
-              <span>투자 테마</span>
-            </div>
-            <div class="feature-theme__content">
-              <p class="record-label">THEME BROWSE</p>
-              <h3>테마별 상품 탐색</h3>
-              <p>관심 있는 테마를 선택해 관련 상품 목록을 살펴볼 수 있습니다.</p>
-              <ul class="feature-theme__list" aria-label="테마 예시">
-                <li>반도체</li>
-                <li>AI</li>
-                <li>배당주</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="feature-details">
-            <p class="record-label">PRODUCT DETAILS</p>
-            <h3>상품 상세 정보</h3>
-            <p>추천 상품을 살펴보며 구성종목과 관련 뉴스를 확인할 수 있습니다.</p>
-            <div class="feature-details__items">
-              <div>
-                <strong>구성종목</strong>
-                <span>ETF 편입 종목과 비중</span>
-              </div>
-              <div>
-                <strong>관련 뉴스</strong>
-                <span>테마 관련 참고 기사</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -288,7 +246,7 @@
           <article>
             <h3>Agent와 규칙 기반 처리 분리</h3>
             <p>Agent는 질의 해석과 후보 탐색을 맡고, 테마 조회·위험 필터·기간별 정렬은 코드로 처리합니다. 검색의 유연성과 결과의 일관성을 함께 고려했습니다.</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -342,63 +300,97 @@
       </div>
     </section>
 
-    <section id="evaluation" class="section">
+    <section id="records" class="section">
       <div class="content-wrap">
         <div class="section-header">
-          <p class="eyebrow">EVALUATION</p>
-          <h2>검색 설정 평가</h2>
-          <p class="section-sub">18개 질의의 관련도를 사람이 Y/N으로 라벨링했습니다. 아래 청크 크기 비교는 검색 품질 실험이며 투자 성과 평가가 아닙니다.</p>
+          <p class="eyebrow">RECORDS</p>
+          <h2>Records</h2>
         </div>
 
-        <div class="evaluation-layout">
-          <div class="metric-chart" role="img" aria-label="Precision at 10이 2,000자 청크의 63.9%에서 100자 청크의 87.2%로 증가">
-            <div class="metric-chart__heading">
-              <span class="record-label">CHUNK SIZE EXPERIMENT</span>
-              <strong>Precision@10</strong>
+        <div class="records-list">
+          <article class="record-entry">
+            <div class="record-entry__head">
+              <span class="record-entry__date">Current · 2026.12</span>
+              <h3>사용자 조건에 맞춘 추천, 막연한 질문엔 되묻기</h3>
             </div>
-            <div class="metric-bar-row">
-              <span>2,000자</span>
-              <div class="metric-bar"><i style="width: 63.9%"></i></div>
-              <strong>63.9%</strong>
+            <div class="record-entry__body">
+              <ul>
+                <li>위험성향별 위험등급 필터, 투자 기간별 수익률 정렬</li>
+                <li>질문이 막연하면 추천 대신 되묻기, 되묻기 비율은 질의 로그로 집계</li>
+                <li>평가 지표에 95% 신뢰구간 추가</li>
+                <li>구성종목 조회를 JSON API 호출로 교체</li>
+                <li>웹 UI 개편</li>
+              </ul>
             </div>
-            <div class="metric-bar-row metric-bar-row--after">
-              <span>100자</span>
-              <div class="metric-bar"><i style="width: 87.2%"></i></div>
-              <strong>87.2%</strong>
+          </article>
+
+          <article class="record-entry">
+            <div class="record-entry__head">
+              <span class="record-entry__date">Record 02 · 2026.09</span>
+              <h3>검색 정확도를 측정하고 청크 크기를 바꿔 개선</h3>
             </div>
-            <p>100자 청크 설정 · 10자 overlap</p>
-          </div>
+            <div class="record-entry__body">
+              <ul>
+                <li>18개 질의를 사람이 직접 Y/N으로 라벨링해 평가 체계 구축</li>
+                <li>청크 크기 2,000자 → 100자로 변경</li>
+                <li>같은 상품 중복 제거, LLM에는 원본 문서 전체 제공</li>
+                <li>상품명 매칭 3단계 개선(숫자만 다른 TDF 상품 혼동 방지)</li>
+                <li>테마 누락 상품 재임베딩</li>
+              </ul>
 
-          <div class="metric-table-wrap">
-            <table class="metric-table">
-              <thead><tr><th>Metric</th><th>2,000자</th><th>100자</th></tr></thead>
-              <tbody>
-                <tr><th>Precision@10</th><td>63.9%</td><td class="metric-improved">87.2%</td></tr>
-                <tr><th>Hit Rate@10</th><td>88.9%</td><td class="metric-improved">100%</td></tr>
-                <tr><th>MRR</th><td>0.844</td><td class="metric-improved">0.911</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+              <div class="evaluation-layout">
+                <div class="metric-chart" role="img" aria-label="Precision at 10이 2,000자 청크의 63.9%에서 100자 청크의 87.2%로 증가">
+                  <div class="metric-chart__heading">
+                    <span class="record-label">CHUNK SIZE EXPERIMENT</span>
+                    <strong>Precision@10</strong>
+                  </div>
+                  <div class="metric-bar-row">
+                    <span>2,000자</span>
+                    <div class="metric-bar"><i style="width: 63.9%"></i></div>
+                    <strong>63.9%</strong>
+                  </div>
+                  <div class="metric-bar-row metric-bar-row--after">
+                    <span>100자</span>
+                    <div class="metric-bar"><i style="width: 87.2%"></i></div>
+                    <strong>87.2%</strong>
+                  </div>
+                  <p>100자 청크 설정 · 10자 overlap</p>
+                </div>
 
-        <div class="evaluation-method">
-          <strong>평가 방법</strong>
-          <p>Hit Rate@10은 Wilson 신뢰구간, Precision@10과 MRR은 부트스트랩 방식으로 95% 신뢰구간을 계산했습니다. 해당 결과는 18개 라벨링 질의에 대한 검색 후보 관련도만 나타냅니다.</p>
-        </div>
+                <div class="metric-table-wrap">
+                  <table class="metric-table">
+                    <thead><tr><th>Metric</th><th>2,000자</th><th>100자</th></tr></thead>
+                    <tbody>
+                      <tr><th>Precision@10</th><td>63.9%</td><td class="metric-improved">87.2%</td></tr>
+                      <tr><th>Hit Rate@10</th><td>88.9%</td><td class="metric-improved">100%</td></tr>
+                      <tr><th>MRR</th><td>0.844</td><td class="metric-improved">0.911</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
-        <div class="theme-evaluation">
-          <div>
-            <span class="record-label">SEPARATE THEME-COVERAGE RUN</span>
-            <h3>테마 커버리지 평가</h3>
-            <p>별도 18개 질의 실험입니다. 청크 크기 비교 결과와 합산하지 않았습니다.</p>
-          </div>
-          <div class="theme-evaluation__metrics">
-            <div><span>Hit Rate@10</span><strong>88.9% <small>(16 / 18)</small></strong></div>
-            <div><span>MRR</span><strong>0.80</strong></div>
-          </div>
-          <p class="theme-evaluation__note">이 실험에서는 ‘기타’·‘소비재’ 질의의 검색 실패가 확인됐습니다.</p>
+              <div class="evaluation-method">
+                <strong>평가 방법</strong>
+                <p>Hit Rate@10은 Wilson 신뢰구간, Precision@10과 MRR은 부트스트랩 방식으로 95% 신뢰구간을 계산했습니다. 해당 결과는 18개 라벨링 질의에 대한 검색 후보 관련도만 나타내며 투자 성과 평가가 아닙니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="record-entry">
+            <div class="record-entry__head">
+              <span class="record-entry__date">Record 01 · 2026.08</span>
+              <h3>공시 데이터 기반 RAG 추천 서비스 초기 구축</h3>
+            </div>
+            <div class="record-entry__body">
+              <ul>
+                <li>공시 엑셀을 상품 문서와 products.json으로 변환, 로컬 임베딩(bge-m3)으로 pgvector에 저장</li>
+                <li>로컬 LLM(Kanana) 추천, 상품명·보수·위험등급·수익률은 카탈로그 원본 값으로 덮어써 오류 방지</li>
+                <li>비교·순위·조회는 결정론적 계산, 뉴스는 참고 링크, 구성종목은 클릭 시 조회</li>
+                <li>청크 2,000자(겹침 200), FastAPI + React</li>
+              </ul>
+            </div>
+          </article>
         </div>
-        <p class="evaluation-caveat">개인별 상품 적합성, 투자 판단의 질, 실제 수익률을 검증한 결과는 아닙니다.</p>
       </div>
     </section>
 
@@ -410,7 +402,8 @@
         </div>
 
         <div class="discussion-list">
-          <div><h3>검색 검증 범위</h3><p>평가 질의 수가 18개로 제한적이며, 테마별 실패 사례에 대한 추가 라벨링과 재평가가 필요합니다.</p></div>
+          <div><h3>검색 검증 범위</h3><p>평가 질의 수가 18개로 제한적이며, 테마별 실패 사례에 대한 추가 라벨링과 재평가가 필요합니다. 개인별 상품 적합성, 투자 판단의 질, 실제 수익률은 검증하지 않았습니다.</p></div>
+          <div><h3>테마 커버리지</h3><p>17개 테마를 다룬 별도 18개 질의 실험에서 Hit Rate@10 88.9%(16/18), MRR 0.80을 기록했습니다. 청크 크기 비교 결과와 합산하지 않았으며, ‘기타’·‘소비재’ 질의에서 검색 실패가 확인됐습니다.</p></div>
           <div><h3>데이터 갱신</h3><p>단기 수익률 수집은 일 단위로 실행해야 하며, 갱신 후에는 API 서버를 재시작해야 새 스냅샷을 반영합니다. 실행 일정과 인덱스 동기화의 자동화가 남아 있습니다.</p></div>
           <div><h3>운영 준비</h3><p>README에는 공개 배포 주소가 기재되어 있지 않습니다. 인증, 운영 로깅, 배포 자동화 등은 추가 구현 및 검증이 필요한 범위입니다.</p></div>
         </div>

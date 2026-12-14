@@ -6635,3 +6635,346 @@ body.project-record :is(#overview, #features, #architecture, #implementation, #e
     font-size: 19px;
   }
 }
+
+
+/* Project record pages: sidebar identical to the ECG page */
+@media (min-width: 901px) {
+  .project-record .sidebar-group {
+    margin-bottom: 24px;
+  }
+
+  .project-record .sidebar-group h1,
+  .project-record .sidebar-group h2 {
+    margin: 0 0 8px;
+    color: #8f8f94;
+    font-size: 10px;
+  }
+
+  .project-record .sidebar-group a {
+    margin: 1px 0;
+    padding: 7px 10px 7px 30px;
+    border-left: 0;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .project-record .sidebar-group a::before {
+    content: "\2514";
+  }
+
+  .project-record .sidebar-group a.current {
+    border-left-color: transparent;
+    background: var(--sidebar-active);
+    font-weight: 500;
+  }
+}
+
+/* ETF demo screenshot shown whole inside the demo frame */
+.etf-project-page #features .feature-demo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-dark);
+}
+
+
+/* ETF records: one-line summaries that open into details */
+.records-list {
+  border-top: 1px solid var(--line-dark);
+}
+
+.record-entry {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.record-entry > summary {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.record-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.record-entry__date {
+  color: #8db4e8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+
+.record-entry > summary strong {
+  color: #f5f5f7;
+  font-family: "Pretendard", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.record-entry__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 6px;
+  color: #f5f5f7;
+  font-size: 13px;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.record-entry__toggle::after {
+  content: "+";
+  font-size: 15px;
+  line-height: 1;
+}
+
+.record-entry[open] .record-entry__toggle::after {
+  content: "\2212";
+}
+
+.record-entry > summary:hover .record-entry__toggle {
+  background: #f5f5f7;
+  color: #1d1f22;
+}
+
+.record-entry__body {
+  padding: 4px 4px 30px 214px;
+}
+
+.record-entry__body ul {
+  margin: 0 0 24px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.record-entry__body .evaluation-layout {
+  margin-top: 8px;
+}
+
+
+/* ETF page: records without toggles, one type scale and one blue across all sections
+   scale: 11 tiny label / 12 label / 14 small body / 15 row title / 16 body / 20 h3 / 55 h2
+   blue: #8db4e8 (same as the Overview and Features labels) */
+body.etf-project-page .record-entry {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 26px 4px 30px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+body.etf-project-page .record-entry__head {
+  display: contents;
+}
+
+body.etf-project-page .record-entry__date {
+  grid-column: 1;
+  padding-top: 5px;
+  color: #8db4e8;
+  font-size: 12px;
+}
+
+body.etf-project-page .record-entry__head h3 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body.etf-project-page .record-entry__body {
+  grid-column: 2;
+  padding: 0;
+}
+
+body.etf-project-page .record-entry__body ul {
+  margin: 8px 0 0;
+  color: #c1c1c6;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+body.etf-project-page .record-entry__body .evaluation-layout {
+  margin-top: 26px;
+}
+
+/* blue text */
+body.etf-project-page .record-label,
+body.etf-project-page .metric-improved,
+body.etf-project-page .etf-overview-register > div:nth-child(3) strong,
+body.etf-project-page .problem-record dt,
+body.etf-project-page code,
+body.etf-project-page .architecture-arrow,
+body.etf-project-page .architecture-down-arrow {
+  color: #8db4e8;
+}
+
+/* labels */
+body.etf-project-page .record-label {
+  font-size: 12px;
+}
+
+body.etf-project-page code {
+  font-size: 1em;
+}
+
+/* features */
+body.etf-project-page #features .features-primary__copy h3 {
+  font-size: 20px;
+}
+
+body.etf-project-page #features .features-primary__points strong {
+  font-size: 15px;
+}
+
+body.etf-project-page #features .features-primary__points span {
+  font-size: 14px;
+}
+
+body.etf-project-page #features .feature-demo .file-meta {
+  font-size: 11px;
+}
+
+body.etf-project-page #features .feature-demo figcaption {
+  font-size: 12px;
+}
+
+/* architecture */
+body.etf-project-page .architecture-node > span {
+  font-size: 11px;
+}
+
+body.etf-project-page .architecture-node > strong {
+  font-size: 15px;
+}
+
+body.etf-project-page .architecture-node > small {
+  font-size: 12px;
+}
+
+body.etf-project-page .architecture-data-link > span:first-child,
+body.etf-project-page .architecture-model-link span,
+body.etf-project-page .architecture-map figcaption {
+  font-size: 12px;
+}
+
+/* implementation */
+body.etf-project-page .data-pipeline li strong {
+  font-size: 15px;
+}
+
+body.etf-project-page .data-pipeline li span {
+  font-size: 14px;
+}
+
+/* records: chart and table */
+body.etf-project-page .metric-chart__heading strong {
+  font-size: 20px;
+}
+
+body.etf-project-page .metric-bar-row > span,
+body.etf-project-page .metric-bar-row > strong {
+  font-size: 14px;
+}
+
+body.etf-project-page .metric-chart > p {
+  font-size: 12px;
+}
+
+body.etf-project-page .evaluation-method strong {
+  font-size: 15px;
+}
+
+body.etf-project-page .evaluation-method p {
+  font-size: 14px;
+}
+
+body.etf-project-page .detail-head .eyebrow {
+  font-size: 11px;
+}
+
+body.etf-project-page .etf-overview-aside .record-disclaimer {
+  font-size: 12px;
+}
+
+body.etf-project-page .metric-bar-row--after .metric-bar i {
+  background: #8db4e8;
+}
+
+
+/* ETF page: smaller type scale, applied everywhere including Overview
+   55 h2 / 18 h3 / 15 body / 14 row title and value / 12 small / 11 label / 10 tiny label */
+body.etf-project-page.project-record :is(#overview, #features, #architecture, #implementation, #discussion) p:not(.eyebrow):not(.record-label):not(.stat-block__label):not(.chart-kicker):not(.record-disclaimer):not(.ocr-disclaimer),
+body.etf-project-page.project-record .detail-sub,
+body.etf-project-page.project-record .etf-overview-aside .stat-block__text,
+body.etf-project-page.project-record .record-entry__body ul {
+  font-size: 15px;
+}
+
+/* h3 */
+body.etf-project-page.project-record .section h3,
+body.etf-project-page.project-record #features .features-primary__copy h3,
+body.etf-project-page.project-record .record-entry__head h3,
+body.etf-project-page.project-record .metric-chart__heading strong {
+  font-size: 18px;
+}
+
+/* row titles and values */
+body.etf-project-page.project-record #features .features-primary__points strong,
+body.etf-project-page.project-record .architecture-node > strong,
+body.etf-project-page.project-record .data-pipeline li strong,
+body.etf-project-page.project-record .etf-overview-aside .etf-overview-register strong,
+body.etf-project-page.project-record .evaluation-method strong {
+  font-size: 14px;
+}
+
+/* small text */
+body.etf-project-page.project-record #features .features-primary__points span,
+body.etf-project-page.project-record #features .feature-demo figcaption,
+body.etf-project-page.project-record .architecture-node > small,
+body.etf-project-page.project-record .architecture-data-link > span:first-child,
+body.etf-project-page.project-record .architecture-model-link span,
+body.etf-project-page.project-record .architecture-map figcaption,
+body.etf-project-page.project-record .data-pipeline li span,
+body.etf-project-page.project-record .metric-bar-row > span,
+body.etf-project-page.project-record .metric-bar-row > strong,
+body.etf-project-page.project-record .metric-chart > p,
+body.etf-project-page.project-record .evaluation-method p,
+body.etf-project-page.project-record .etf-overview-aside .record-disclaimer {
+  font-size: 12px;
+}
+
+/* labels */
+body.etf-project-page.project-record .record-label,
+body.etf-project-page.project-record .record-entry__date,
+body.etf-project-page.project-record .etf-overview-aside .stat-block__label,
+body.etf-project-page.project-record .etf-overview-aside .record-facts dt,
+body.etf-project-page.project-record .problem-record dt,
+body.etf-project-page.project-record .tech-register dt {
+  font-size: 11px;
+}
+
+/* tiny labels */
+body.etf-project-page.project-record .etf-overview-aside .etf-overview-register span,
+body.etf-project-page.project-record .architecture-node > span,
+body.etf-project-page.project-record #features .feature-demo .file-meta,
+body.etf-project-page.project-record .etf-overview-layout .record-overview-figure .file-meta span {
+  font-size: 10px;
+}
+
+/* values inside definition lists and tables */
+body.etf-project-page.project-record .etf-overview-aside .record-facts dd,
+body.etf-project-page.project-record .problem-record dd,
+body.etf-project-page.project-record .tech-register dd,
+body.etf-project-page.project-record .metric-table th,
+body.etf-project-page.project-record .metric-table td {
+  font-size: 14px;
+}
