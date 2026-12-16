@@ -6978,3 +6978,12 @@ body.etf-project-page.project-record .metric-table th,
 body.etf-project-page.project-record .metric-table td {
   font-size: 14px;
 }
+
+
+/* ETF overview diagram drawn as inline SVG */
+.etf-project-page .record-overview-figure .etf-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1f1f1f;
+}
