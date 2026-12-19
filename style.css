@@ -6987,3 +6987,115 @@ body.etf-project-page.project-record .metric-table td {
   height: auto;
   background: #1f1f1f;
 }
+
+
+/* OCR page: same type scale and blue as the ETF page
+   55 h2 / 18 h3 / 15 body / 14 row title and value / 12 small / 11 label / 10 tiny label; blue #8db4e8 */
+body.ocr-price-page.project-record :is(#overview, #features, #architecture, #implementation, #evaluation, #discussion) p:not(.eyebrow):not(.record-label):not(.stat-block__label):not(.ocr-disclaimer),
+body.ocr-price-page.project-record .detail-sub,
+body.ocr-price-page.project-record .stat-block__text {
+  font-size: 15px;
+}
+
+body.ocr-price-page.project-record .section h3 {
+  font-size: 18px;
+}
+
+/* row titles and values */
+body.ocr-price-page.project-record .ocr-flow-block strong,
+body.ocr-price-page.project-record .ocr-feature-stage strong,
+body.ocr-price-page.project-record .ocr-feature-points strong,
+body.ocr-price-page.project-record .ocr-feature-facts strong,
+body.ocr-price-page.project-record .ocr-overview-register strong,
+body.ocr-price-page.project-record .ocr-architecture-flow strong,
+body.ocr-price-page.project-record .ocr-architecture-storage strong,
+body.ocr-price-page.project-record .ocr-overview-facts dd,
+body.ocr-price-page.project-record .ocr-stack dd,
+body.ocr-price-page.project-record .ocr-decision dd,
+body.ocr-price-page.project-record .ocr-feature-nutrition li {
+  font-size: 14px;
+}
+
+/* small text */
+body.ocr-price-page.project-record .ocr-flow-block small,
+body.ocr-price-page.project-record .ocr-feature-stage > span:not(.record-label),
+body.ocr-price-page.project-record .ocr-feature-points span,
+body.ocr-price-page.project-record .ocr-feature-facts span,
+body.ocr-price-page.project-record .ocr-feature-note,
+body.ocr-price-page.project-record .ocr-architecture-flow small,
+body.ocr-price-page.project-record .ocr-architecture-storage small,
+body.ocr-price-page.project-record figcaption,
+body.ocr-price-page.project-record .ocr-disclaimer {
+  font-size: 12px;
+}
+
+/* labels */
+body.ocr-price-page.project-record .record-label,
+body.ocr-price-page.project-record .stat-block__label,
+body.ocr-price-page.project-record .ocr-overview-facts dt,
+body.ocr-price-page.project-record .ocr-stack dt,
+body.ocr-price-page.project-record .ocr-decision dt,
+body.ocr-price-page.project-record .detail-head .eyebrow {
+  font-size: 11px;
+}
+
+/* tiny labels */
+body.ocr-price-page.project-record .file-meta span,
+body.ocr-price-page.project-record .ocr-flow-block > span:first-child,
+body.ocr-price-page.project-record .ocr-overview-register span,
+body.ocr-price-page.project-record .ocr-architecture-flow li > span,
+body.ocr-price-page.project-record .ocr-architecture-storage > span {
+  font-size: 10px;
+}
+
+/* blue text */
+body.ocr-price-page .record-label,
+body.ocr-price-page .section-header .eyebrow,
+body.ocr-price-page .ocr-flow-arrow,
+body.ocr-price-page .ocr-architecture-flow li > span,
+body.ocr-price-page .ocr-architecture-storage strong,
+body.ocr-price-page .ocr-demo-video figcaption a {
+  color: #8db4e8;
+}
+
+/* demo video: vertical Shorts player */
+.ocr-price-page .ocr-feature-right {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ocr-price-page .ocr-demo-video {
+  min-width: 0;
+  margin: 28px 0 0;
+  padding: 14px;
+  border: 1px solid var(--line-dark);
+}
+
+.ocr-price-page .ocr-demo-video__frame {
+  width: min(100%, 300px);
+  margin: 14px auto 0;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+.ocr-price-page .ocr-demo-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ocr-price-page .ocr-demo-video figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.ocr-price-page .ocr-demo-video {
+  margin: 0;
+}
+
+.ocr-price-page .ocr-feature-visual--wide {
+  margin: 32px 0 0;
+}
