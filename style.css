@@ -7099,3 +7099,74 @@ body.ocr-price-page .ocr-demo-video figcaption a {
 .ocr-price-page .ocr-feature-visual--wide {
   margin: 32px 0 0;
 }
+
+
+/* ETF Objective section: problem -> solution pairs */
+.etf-project-page .objective-head,
+.etf-project-page .objective-pairs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  max-width: 940px;
+}
+
+.etf-project-page .objective-head {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted-soft);
+}
+
+.etf-project-page .objective-head span:last-child {
+  color: #8db4e8;
+}
+
+.etf-project-page .objective-pairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etf-project-page .objective-pairs li {
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.etf-project-page .objective-pairs strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f5f5f7;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.etf-project-page .objective-pairs .objective-pair__solution strong {
+  color: #8db4e8;
+}
+
+.etf-project-page .objective-pairs span:not(.objective-pair__arrow) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.etf-project-page .objective-pair__arrow {
+  color: #8db4e8;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .etf-project-page .objective-head,
+  .etf-project-page .objective-pairs li {
+    grid-template-columns: 1fr;
+  }
+  .etf-project-page .objective-pair__arrow { display: none; }
+}
+
+/* Records: header rule only once */
+body.etf-project-page .records-list {
+  border-top: 0;
+}
